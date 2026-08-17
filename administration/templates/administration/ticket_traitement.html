@@ -1,0 +1,66 @@
+{% extends "administration/_base.html" %}
+{% block titre %}Ticket #{{ ticket.numero }}{% endblock %}
+
+{% block contenu %}
+<!-- Ecran A2 — Ticket (traitement) -->
+<div class="entete">
+  <div>
+    <h1>Ticket #{{ ticket.numero }}</h1>
+    <p>Traiter la demande ou la réclamation d'un employé</p>
+  </div>
+</div>
+
+<div class="carte">
+  <form method="post">
+    {% csrf_token %}
+
+    <div class="champ">
+      <label>Type de ticket</label>
+      <div class="pastilles">
+        <input type="radio" id="v-reclamation" disabled
+               {% if ticket.type_ticket == 'RECLAMATION' %}checked{% endif %}>
+        <label for="v-reclamation">Réclamation</label>
+
+        <input type="radio" id="v-demande" disabled
+               {% if ticket.type_ticket == 'DEMANDE' %}checked{% endif %}>
+        <label for="v-demande">Demande</label>
+      </div>
+    </div>
+
+    <div class="champ">
+      <label for="objet">Objet</label>
+      <input type="text" id="objet" value="{{ ticket.objet }}" readonly>
+    </div>
+
+    <div class="champ">
+      <label for="description">Description</label>
+      <textarea id="description" rows="4" readonly>{{ ticket.description }}</textarea>
+    </div>
+
+    <p class="sous-section">Demandeur</p>
+    <div class="grille-2">
+      <div class="champ">
+        <label for="departement">Département</label>
+        <select id="departement" disabled>
+          <option>{{ ticket.employe.departement.nom|default:"—" }}</option>
+        </select>
+      </div>
+      <div class="champ">
+        <label for="nom">Nom</label>
+        <input type="text" id="nom" value="{{ ticket.employe.nom_complet }}" readonly>
+      </div>
+    </div>
+
+    <div class="champ">
+      <label for="reponse">Répondre à la demande</label>
+      <textarea id="reponse" name="reponse" rows="4"
+                placeholder="Votre réponse à l'employé…">{{ ticket.reponse }}</textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-danger" type="submit" name="decision" value="REFUSE">Refuser</button>
+      <button class="btn" type="submit" name="decision" value="TRAITE">Enregistrer</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

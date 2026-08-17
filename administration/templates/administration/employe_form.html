@@ -1,0 +1,84 @@
+{% extends "administration/_base.html" %}
+{% block titre %}Ajouter un employé{% endblock %}
+
+{% block contenu %}
+<!-- Ecran « Contenu » — Ajouter un employé -->
+<div class="entete">
+  <div>
+    <h1>Ajouter un employé</h1>
+    <p>Créez la fiche et le compte de connexion</p>
+  </div>
+</div>
+
+<div class="carte">
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if erreurs.general %}<div class="alerte alerte-erreur">{{ erreurs.general }}</div>{% endif %}
+
+    <div class="grille-2">
+      <div class="champ">
+        <label for="departement">Département</label>
+        <select id="departement" name="departement">
+          <option value="">—</option>
+          {% for d in departements %}
+            <option value="{{ d.id }}" {% if valeurs.departement == d.id|stringformat:"s" %}selected{% endif %}>{{ d.nom }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="champ">
+        <label for="nom_complet">Nom</label>
+        <input type="text" id="nom_complet" name="nom_complet" value="{{ valeurs.nom_complet|default:'' }}" required>
+        {% if erreurs.nom_complet %}<div class="aide" style="color:#991b1b">{{ erreurs.nom_complet }}</div>{% endif %}
+      </div>
+
+      <div class="champ">
+        <label for="poste">Poste</label>
+        <input type="text" id="poste" name="poste" value="{{ valeurs.poste|default:'' }}">
+      </div>
+
+      <div class="champ">
+        <label for="role">Rôle</label>
+        <select id="role" name="role">
+          {% for role in roles %}
+            <option value="{{ role.id }}" {% if valeurs.role == role.id|stringformat:"s" %}selected{% endif %}>{{ role.libelle }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="champ">
+        <label for="telephone">Tél</label>
+        <input type="tel" id="telephone" name="telephone" value="{{ valeurs.telephone|default:'' }}">
+      </div>
+
+      <div class="champ">
+        <label for="matricule">Matricule</label>
+        <input type="text" id="matricule" name="matricule" value="{{ valeurs.matricule|default:'' }}"
+               placeholder="ex. 25223" required>
+        {% if erreurs.matricule %}<div class="aide" style="color:#991b1b">{{ erreurs.matricule }}</div>{% endif %}
+      </div>
+
+      <div class="champ">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" name="email" value="{{ valeurs.email|default:'' }}">
+      </div>
+
+      <div class="champ">
+        <label for="date_naissance">Date de naissance</label>
+        <input type="date" id="date_naissance" name="date_naissance" value="{{ valeurs.date_naissance|default:'' }}">
+      </div>
+    </div>
+
+    <div class="champ">
+      <label for="mot_de_passe">Mot de passe provisoire</label>
+      <input type="text" id="mot_de_passe" name="mot_de_passe" value="{{ valeurs.mot_de_passe|default:'' }}">
+      <div class="aide">Laissez vide pour utiliser le matricule comme mot de passe de première connexion.</div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-secondaire" href="{% url 'administration-web:employes' %}">Annuler</a>
+      <button type="submit" class="btn">Enregistrer</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

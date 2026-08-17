@@ -1,0 +1,28 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Espace administrateur{% endblock %} — GRH</title>
+  <link rel="stylesheet" href="{% static 'css/grh.css' %}">
+</head>
+<body>
+<div class="appli">
+  <aside class="laterale">
+    <div class="marque">
+      <strong>GRH</strong>
+      <span>Espace Administrateur</span>
+    </div>
+    <nav>
+      <a href="{% url 'administration-web:tickets' %}" class="{% if page == 'tickets' %}actif{% endif %}">Tickets</a>
+      <a href="{% url 'administration-web:employes' %}" class="{% if page == 'employes' %}actif{% endif %}">Gestion des employés</a>
+      <a href="{% url 'administration-web:profil' %}" class="{% if page == 'profil' %}actif{% endif %}">Profil</a>
+    </nav>
+  </aside>
+
+  <main class="contenu">
+    {% block contenu %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

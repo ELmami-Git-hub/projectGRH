@@ -1,0 +1,237 @@
+/* ==========================================================================
+   GRH - feuille de style unique, reprise des maquettes Figma
+   Navy sidebar #16233F / fond #F4F6F9 / accent #2563EB
+   ========================================================================== */
+
+:root {
+  --navy: #16233f;
+  --navy-clair: #1f3050;
+  --fond: #f4f6f9;
+  --carte: #ffffff;
+  --bordure: #e5e7eb;
+  --texte: #111827;
+  --texte-doux: #6b7280;
+  --bleu: #2563eb;
+  --bleu-fonce: #1d4ed8;
+  --rouge: #dc2626;
+  --rayon: 10px;
+  --ombre: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .04);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+a { color: var(--bleu); text-decoration: none; }
+:focus-visible { outline: 2px solid var(--bleu); outline-offset: 2px; }
+
+/* ---------- Mise en page avec barre laterale ---------- */
+.appli { display: flex; min-height: 100vh; }
+
+.laterale {
+  width: 210px;
+  flex-shrink: 0;
+  background: var(--navy);
+  color: #fff;
+  padding: 22px 0;
+}
+.laterale .marque { padding: 0 20px 26px; }
+.laterale .marque strong { display: block; font-size: 18px; letter-spacing: .5px; }
+.laterale .marque span { font-size: 11px; color: #93a4c4; }
+.laterale nav a {
+  display: block;
+  padding: 10px 20px;
+  color: #c3cede;
+  font-size: 13px;
+  border-left: 3px solid transparent;
+}
+.laterale nav a:hover { background: var(--navy-clair); color: #fff; }
+.laterale nav a.actif { background: var(--navy-clair); color: #fff; border-left-color: var(--bleu); }
+
+.contenu { flex: 1; padding: 28px 32px; min-width: 0; }
+
+/* ---------- En-tete de page ---------- */
+.entete { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.entete h1 { margin: 0 0 4px; font-size: 20px; font-weight: 600; }
+.entete p { margin: 0; color: var(--texte-doux); font-size: 12.5px; }
+
+/* ---------- Cartes ---------- */
+.carte {
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+  padding: 20px 22px;
+}
+.carte + .carte { margin-top: 18px; }
+.carte h2 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+.carte .sous-titre { margin: 0 0 18px; color: var(--texte-doux); font-size: 12px; }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--bleu);
+  color: #fff;
+}
+.btn:hover { background: var(--bleu-fonce); }
+.btn-secondaire { background: #fff; color: var(--texte); border-color: var(--bordure); }
+.btn-secondaire:hover { background: #f9fafb; }
+.btn-danger { background: #fff; color: var(--rouge); border-color: #fca5a5; }
+.btn-danger:hover { background: #fef2f2; }
+.btn-petit { padding: 5px 14px; font-size: 12px; }
+.btn-contour { background: #fff; color: var(--bleu); border-color: #bfdbfe; }
+.btn-contour:hover { background: #eff6ff; }
+
+/* ---------- Formulaires ---------- */
+.champ { margin-bottom: 14px; }
+.champ label { display: block; margin-bottom: 6px; font-size: 12.5px; font-weight: 500; }
+.champ input, .champ select, .champ textarea {
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid var(--bordure);
+  border-radius: 7px;
+  font: inherit;
+  background: #fff;
+}
+.champ textarea { min-height: 96px; resize: vertical; }
+.champ .aide { margin-top: 4px; font-size: 11.5px; color: var(--texte-doux); }
+.grille-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 18px; }
+
+/* Choix Reclamation / Demande : pastilles avec pastille ronde (maquette A2 / 03) */
+.pastilles { display: flex; gap: 10px; }
+.pastilles input { position: absolute; opacity: 0; }
+.pastilles label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1px solid var(--bordure);
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  background: #f9fafb;
+  color: #9ca3af;
+}
+.pastilles label::before {
+  content: "";
+  width: 11px; height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid #d1d5db;
+  background: #fff;
+}
+.pastilles input:checked + label {
+  background: var(--bleu); border-color: var(--bleu); color: #fff;
+}
+.pastilles input:checked + label::before { border-color: #fff; background: #fff; }
+.pastilles input:focus-visible + label { outline: 2px solid var(--bleu); outline-offset: 2px; }
+
+/* Intitule de sous-section (< Demandeur >) */
+.sous-section {
+  margin: 22px 0 12px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #7c8db5;
+}
+
+/* Champs en lecture seule : meme cadre, curseur neutre */
+.champ input[readonly], .champ textarea[readonly], .champ select[disabled] {
+  color: #374151;
+  cursor: default;
+}
+
+/* ---------- Barre de recherche / filtres ---------- */
+.barre-outils { display: flex; gap: 10px; margin-bottom: 16px; }
+.barre-outils input, .barre-outils select {
+  padding: 8px 11px; border: 1px solid var(--bordure); border-radius: 7px; font: inherit; background: #fff;
+}
+.barre-outils input { flex: 1; max-width: 300px; }
+.barre-outils.avec-action { justify-content: space-between; align-items: center; }
+
+/* Cellule Employe cliquable du tableau des tickets */
+.lien-ligne { color: var(--texte); font-weight: 600; }
+.lien-ligne:hover { color: var(--bleu); text-decoration: underline; }
+.cellule-douce { color: var(--texte-doux); }
+
+/* ---------- Tableaux ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+thead th {
+  text-align: left; padding: 10px 12px;
+  color: var(--texte-doux); font-weight: 500; font-size: 11.5px;
+  text-transform: uppercase; letter-spacing: .04em;
+  border-bottom: 1px solid var(--bordure);
+}
+tbody td { padding: 12px; border-bottom: 1px solid #f1f2f4; }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover { background: #fafbfc; }
+.vide { padding: 30px 12px; text-align: center; color: var(--texte-doux); }
+
+/* ---------- Badges ---------- */
+.badge {
+  display: inline-block; padding: 3px 10px; border-radius: 12px;
+  font-size: 11px; font-weight: 600;
+}
+.badge-vert { background: #dcfce7; color: #166534; }
+.badge-orange { background: #fef3c7; color: #92400e; }
+.badge-bleu { background: #dbeafe; color: #1e40af; }
+.badge-rouge { background: #fee2e2; color: #991b1b; }
+.badge-gris { background: #f3f4f6; color: #374151; }
+
+/* ---------- Profil ---------- */
+.profil-tete { display: flex; align-items: center; gap: 14px; padding-bottom: 18px; border-bottom: 1px solid var(--bordure); margin-bottom: 18px; }
+.avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--bleu); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 600;
+}
+.profil-tete h2 { margin: 0 0 5px; font-size: 16px; }
+.infos { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
+.infos dt { font-size: 11.5px; color: var(--texte-doux); margin-bottom: 3px; }
+.infos dd { margin: 0; font-size: 13.5px; font-weight: 500; }
+
+/* ---------- Bulletin de paie ---------- */
+.ligne-paie { display: flex; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid #f1f2f4; }
+.ligne-paie span:last-child { font-variant-numeric: tabular-nums; font-weight: 500; }
+.ligne-paie.negatif span:last-child { color: var(--rouge); }
+.ligne-paie.total { border-bottom: 0; border-top: 2px solid var(--texte); margin-top: 6px; padding-top: 14px; font-weight: 700; }
+.ligne-paie.total span:last-child { color: var(--bleu); font-size: 15px; }
+
+/* ---------- Ecran de connexion ---------- */
+.page-connexion { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.carte-connexion { width: 100%; max-width: 340px; }
+.carte-connexion .marque { text-align: center; margin-bottom: 22px; }
+.carte-connexion .marque strong { display: block; font-size: 24px; color: var(--navy); letter-spacing: 1px; }
+.carte-connexion .marque span { font-size: 12px; color: var(--texte-doux); }
+.carte-connexion .btn { width: 100%; margin-top: 6px; }
+.carte-connexion .lien-bas { display: block; text-align: center; margin-top: 14px; font-size: 12px; }
+
+/* ---------- Messages ---------- */
+.alerte { padding: 10px 14px; border-radius: 7px; font-size: 12.5px; margin-bottom: 16px; }
+.alerte-erreur { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+.alerte-succes { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 760px) {
+  .appli { flex-direction: column; }
+  .laterale { width: 100%; padding: 14px 0; }
+  .laterale nav { display: flex; overflow-x: auto; }
+  .laterale nav a { border-left: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+  .laterale nav a.actif { border-left: 0; border-bottom-color: var(--bleu); }
+  .contenu { padding: 18px; }
+  .grille-2, .infos { grid-template-columns: 1fr; }
+  .entete { flex-direction: column; }
+}

@@ -1,0 +1,44 @@
+{% extends "employer/_base.html" %}
+{% block titre %}Mes tickets{% endblock %}
+
+{% block contenu %}
+<!-- Ecran 02 — Mes Tickets -->
+<div class="entete">
+  <div>
+    <h1>Mon historique</h1>
+    <p>Toutes mes réclamations et demandes</p>
+  </div>
+  <a class="btn" href="{% url 'employer-web:creer-ticket' %}">+ Créer un ticket</a>
+</div>
+
+<div class="carte">
+  <table>
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Objet</th>
+        <th>Date de dépôt</th>
+        <th>Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ticket in tickets %}
+        <tr>
+          <td>
+            <span class="badge {% if ticket.type_ticket == 'DEMANDE' %}badge-vert{% else %}badge-orange{% endif %}">
+              {{ ticket.get_type_ticket_display }}
+            </span>
+          </td>
+          <td>{{ ticket.objet }}</td>
+          <td>{{ ticket.date_depot|date:"d/m/Y" }}</td>
+          <td>
+            <span class="badge {{ ticket.classe_badge }}">{{ ticket.get_statut_display }}</span>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="vide">Aucun ticket pour le moment. Créez-en un pour démarrer.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

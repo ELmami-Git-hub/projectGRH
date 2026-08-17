@@ -1,0 +1,56 @@
+{% extends "employer/_base.html" %}
+{% block titre %}Nouveau ticket{% endblock %}
+
+{% block contenu %}
+<!-- Ecran 03 — Ticket (création) -->
+<div class="entete">
+  <div>
+    <h1>Nouveau ticket</h1>
+    <p>Décrivez votre réclamation ou votre demande</p>
+  </div>
+</div>
+
+<div class="carte">
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    <div class="champ">
+      <label>Type de ticket</label>
+      <div class="pastilles">
+        <input type="radio" id="t-reclamation" name="type_ticket" value="RECLAMATION"
+               {% if valeurs.type_ticket == 'RECLAMATION' %}checked{% endif %}>
+        <label for="t-reclamation">Réclamation</label>
+
+        <input type="radio" id="t-demande" name="type_ticket" value="DEMANDE"
+               {% if valeurs.type_ticket != 'RECLAMATION' %}checked{% endif %}>
+        <label for="t-demande">Demande</label>
+      </div>
+    </div>
+
+    <div class="champ">
+      <label for="objet">Objet</label>
+      <input type="text" id="objet" name="objet" value="{{ valeurs.objet|default:'' }}"
+             placeholder="Demande de titularisation" required>
+      {% if erreurs.objet %}<div class="aide" style="color:#991b1b">{{ erreurs.objet }}</div>{% endif %}
+    </div>
+
+    <div class="champ">
+      <label for="categorie">Catégorie</label>
+      <input type="text" id="categorie" name="categorie" value="{{ valeurs.categorie|default:'' }}"
+             placeholder="Congé, Matériel, Paie…">
+    </div>
+
+    <div class="champ">
+      <label for="description">Description</label>
+      <textarea id="description" name="description"
+                placeholder="Je souhaite demander une autorisation d'absence du 12 au 19 août 2026." required>{{ valeurs.description|default:'' }}</textarea>
+      {% if erreurs.description %}<div class="aide" style="color:#991b1b">{{ erreurs.description }}</div>{% endif %}
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-secondaire" href="{% url 'employer-web:mes-tickets' %}">Annuler</a>
+      <button type="submit" class="btn">Envoyer</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

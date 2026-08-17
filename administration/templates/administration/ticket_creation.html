@@ -1,0 +1,66 @@
+{% extends "administration/_base.html" %}
+{% block titre %}Créer un ticket{% endblock %}
+
+{% block contenu %}
+<div class="entete">
+  <div>
+    <h1>Créer un ticket</h1>
+    <p>Enregistrer une demande ou une réclamation pour un employé</p>
+  </div>
+</div>
+
+<div class="carte">
+  <form method="post" novalidate>
+    {% csrf_token %}
+
+    <div class="champ">
+      <label>Type de ticket</label>
+      <div class="pastilles">
+        <input type="radio" id="c-reclamation" name="type_ticket" value="RECLAMATION"
+               {% if valeurs.type_ticket == 'RECLAMATION' %}checked{% endif %}>
+        <label for="c-reclamation">Réclamation</label>
+
+        <input type="radio" id="c-demande" name="type_ticket" value="DEMANDE"
+               {% if valeurs.type_ticket != 'RECLAMATION' %}checked{% endif %}>
+        <label for="c-demande">Demande</label>
+      </div>
+    </div>
+
+    <div class="champ">
+      <label for="employe">Employé concerné</label>
+      <select id="employe" name="employe" required>
+        <option value="">—</option>
+        {% for e in employes %}
+          <option value="{{ e.id }}" {% if valeurs.employe == e.id|stringformat:"s" %}selected{% endif %}>
+            {{ e.matricule }} — {{ e.nom_complet }}
+          </option>
+        {% endfor %}
+      </select>
+      {% if erreurs.employe %}<div class="aide" style="color:#991b1b">{{ erreurs.employe }}</div>{% endif %}
+    </div>
+
+    <div class="champ">
+      <label for="objet">Objet</label>
+      <input type="text" id="objet" name="objet" value="{{ valeurs.objet|default:'' }}" required>
+      {% if erreurs.objet %}<div class="aide" style="color:#991b1b">{{ erreurs.objet }}</div>{% endif %}
+    </div>
+
+    <div class="champ">
+      <label for="categorie">Catégorie</label>
+      <input type="text" id="categorie" name="categorie" value="{{ valeurs.categorie|default:'' }}"
+             placeholder="Congé annuel, Paie, Matériel…">
+    </div>
+
+    <div class="champ">
+      <label for="description">Description</label>
+      <textarea id="description" name="description" rows="4" required>{{ valeurs.description|default:'' }}</textarea>
+      {% if erreurs.description %}<div class="aide" style="color:#991b1b">{{ erreurs.description }}</div>{% endif %}
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-secondaire" href="{% url 'administration-web:tickets' %}">Annuler</a>
+      <button type="submit" class="btn">Enregistrer</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

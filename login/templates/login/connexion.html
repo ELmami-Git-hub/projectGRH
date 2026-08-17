@@ -1,0 +1,40 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion — GRH</title>
+  <link rel="stylesheet" href="{% static 'css/grh.css' %}">
+</head>
+<body>
+  <!-- Ecran 01 — Connexion -->
+  <main class="page-connexion">
+    <div class="carte-connexion">
+      <div class="marque">
+        <strong>GRH</strong>
+        <span>Connectez-vous à votre espace</span>
+      </div>
+
+      <form class="carte" method="post" novalidate>
+        {% csrf_token %}
+        {% if erreur %}<div class="alerte alerte-erreur">{{ erreur }}</div>{% endif %}
+
+        <div class="champ">
+          <label for="matricule">Matricule</label>
+          <input type="text" id="matricule" name="matricule" placeholder="ex. 25223"
+                 value="{{ matricule|default:'' }}" autofocus required>
+        </div>
+
+        <div class="champ">
+          <label for="mot_de_passe">Mot de passe</label>
+          <input type="password" id="mot_de_passe" name="mot_de_passe"
+                 placeholder="••••••••" required>
+        </div>
+
+        <button type="submit" class="btn">Se connecter</button>
+        <a class="lien-bas" href="#">Mot de passe oublié ?</a>
+      </form>
+    </div>
+  </main>
+</body>
+</html>

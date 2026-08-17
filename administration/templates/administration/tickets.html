@@ -1,0 +1,54 @@
+{% extends "administration/_base.html" %}
+{% block titre %}Tickets{% endblock %}
+
+{% block contenu %}
+<!-- Ecran A1 — Tickets -->
+<div class="entete">
+  <div>
+    <h1>Tickets</h1>
+    <p>Demandes et réclamations à traiter</p>
+  </div>
+</div>
+
+<div class="barre-outils avec-action">
+  <form method="get" style="flex:1">
+    <input type="search" name="recherche" value="{{ recherche }}"
+           placeholder="Chercher un nom…" aria-label="Chercher un employé">
+  </form>
+  <a class="btn" href="{% url 'administration-web:creer-ticket' %}">+ Créer un ticket</a>
+</div>
+
+<div class="carte">
+  <table>
+    <thead>
+      <tr>
+        <th>Employé</th>
+        <th>Type</th>
+        <th>Période</th>
+        <th>Statut</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for ticket in tickets %}
+        <tr>
+          <td>
+            <a class="lien-ligne" href="{% url 'administration-web:traiter-ticket' ticket.id %}">
+              {{ ticket.employe.nom_complet }}
+            </a>
+          </td>
+          <td class="cellule-douce">{{ ticket.categorie|default:ticket.objet }}</td>
+          <td class="cellule-douce">{{ ticket.date_depot|date:"d/m/Y" }}</td>
+          <td><span class="badge {{ ticket.classe_badge }}">{{ ticket.get_statut_display }}</span></td>
+          <td>
+            <a class="btn btn-contour btn-petit"
+               href="{% url 'administration-web:traiter-ticket' ticket.id %}">Traiter</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="5" class="vide">Aucun ticket ne correspond à cette recherche.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

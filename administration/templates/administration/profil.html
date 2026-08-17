@@ -1,0 +1,35 @@
+{% extends "administration/_base.html" %}
+{% block titre %}Mon profil{% endblock %}
+
+{% block contenu %}
+<!-- Ecran A4 — Profil administrateur -->
+<div class="entete">
+  <div>
+    <h1>Mon profil</h1>
+    <p>Mes informations personnelles</p>
+  </div>
+  <div style="display:flex; gap:10px;">
+    <button class="btn btn-secondaire" type="button">Modifier</button>
+    <a class="btn btn-danger" href="{% url 'login-web:deconnexion' %}">Se déconnecter</a>
+  </div>
+</div>
+
+<div class="carte">
+  <div class="profil-tete">
+    <div class="avatar">{{ employe.nom_complet|slice:":1"|upper }}</div>
+    <div>
+      <h2>{{ employe.nom_complet }}</h2>
+      <span class="badge badge-bleu">Administrateur</span>
+    </div>
+  </div>
+
+  <dl class="infos">
+    <div><dt>Matricule</dt><dd>{{ employe.matricule }}</dd></div>
+    <div><dt>Nom complet</dt><dd>{{ employe.nom_complet }}</dd></div>
+    <div><dt>Téléphone</dt><dd>{{ employe.telephone|default:"—" }}</dd></div>
+    <div><dt>E-mail</dt><dd>{{ employe.email|default:"—" }}</dd></div>
+    <div><dt>Date de naissance</dt><dd>{{ employe.date_naissance|date:"d/m/Y"|default:"—" }}</dd></div>
+    <div><dt>Département</dt><dd>{{ employe.departement.nom|default:"—" }}</dd></div>
+  </dl>
+</div>
+{% endblock %}

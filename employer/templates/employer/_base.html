@@ -1,0 +1,28 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Espace employé{% endblock %} — GRH</title>
+  <link rel="stylesheet" href="{% static 'css/grh.css' %}">
+</head>
+<body>
+<div class="appli">
+  <aside class="laterale">
+    <div class="marque">
+      <strong>GRH</strong>
+      <span>Espace Employé</span>
+    </div>
+    <nav>
+      <a href="{% url 'employer-web:mes-tickets' %}" class="{% if page == 'tickets' %}actif{% endif %}">Mes Tickets</a>
+      <a href="{% url 'employer-web:bulletin' %}" class="{% if page == 'bulletin' %}actif{% endif %}">Bulletin de paie</a>
+      <a href="{% url 'employer-web:profil' %}" class="{% if page == 'profil' %}actif{% endif %}">Profil</a>
+    </nav>
+  </aside>
+
+  <main class="contenu">
+    {% block contenu %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

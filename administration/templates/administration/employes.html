@@ -1,0 +1,63 @@
+{% extends "administration/_base.html" %}
+{% block titre %}Gestion des employés{% endblock %}
+
+{% block contenu %}
+<!-- Ecran A3 — Gestion des employés -->
+<div class="entete">
+  <div>
+    <h1>Gestion des employés</h1>
+    <p>Consultez, ajoutez et modifiez les fiches du personnel</p>
+  </div>
+  <a class="btn" href="{% url 'administration-web:ajouter-employe' %}">+ Ajouter un employé</a>
+</div>
+
+<div class="carte">
+  <form class="barre-outils" method="get">
+    <input type="search" name="recherche" value="{{ recherche }}"
+           placeholder="Rechercher un matricule ou un nom…" aria-label="Rechercher">
+    <select name="departement" aria-label="Filtrer par département">
+      <option value="">Tous les départements</option>
+      {% for d in departements %}
+        <option value="{{ d.id }}" {% if departement_choisi == d.id|stringformat:"s" %}selected{% endif %}>{{ d.nom }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn" type="submit">Filtrer</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Matricule</th><th>Nom</th><th>Département</th>
+        <th>Contrat</th><th>Statut</th><th>Rôle</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for employe in employes %}
+        <tr>
+          <td>{{ employe.matricule }}</td>
+          <td>{{ employe.nom_complet }}</td>
+          <td>{{ employe.departement.nom|default:"—" }}</td>
+          <td>{{ employe.get_type_contrat_display }}</td>
+          <td>
+            <span class="badge {% if employe.statut == 'ACTIF' %}badge-vert{% else %}badge-gris{% endif %}">
+              {{ employe.get_statut_display }}
+            </span>
+          </td>
+          <td>
+            <form method="post" action="{% url 'administration-web:changer-role' employe.id %}">
+              {% csrf_token %}
+              <select name="role" onchange="this.form.submit()" aria-label="Rôle de {{ employe.nom_complet }}">
+                {% for role in roles %}
+                  <option value="{{ role.id }}" {% if employe.role_id == role.id %}selected{% endif %}>{{ role.libelle }}</option>
+                {% endfor %}
+              </select>
+            </form>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="6" class="vide">Aucun employé ne correspond à cette recherche.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

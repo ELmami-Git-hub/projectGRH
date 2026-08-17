@@ -1,0 +1,39 @@
+{% extends "employer/_base.html" %}
+{% block titre %}Bulletin de paie{% endblock %}
+
+{% block contenu %}
+<!-- Ecran 04 — Bulletin de paie -->
+<div class="entete">
+  <div>
+    <h1>Mon bulletin de paie</h1>
+    <p>Consultez et téléchargez vos bulletins</p>
+  </div>
+  <form method="get" style="display:flex; gap:10px; align-items:center;">
+    <select name="bulletin" onchange="this.form.submit()" aria-label="Choisir le mois">
+      {% for b in bulletins %}
+        <option value="{{ b.id }}" {% if bulletin and b.id == bulletin.id %}selected{% endif %}>
+          {{ b.libelle_mois }} {{ b.annee }}
+        </option>
+      {% endfor %}
+    </select>
+    {% if bulletin %}<span class="btn btn-secondaire">Télécharger le PDF</span>{% endif %}
+  </form>
+</div>
+
+{% if bulletin %}
+<div class="carte">
+  <h2>Bulletin de paie — {{ bulletin.libelle_mois }} {{ bulletin.annee }}</h2>
+  <p class="sous-titre">
+    Émis le {{ bulletin.date_generation|date:"d/m/Y" }}
+    — Département {{ request.user.departement.nom|default:"non renseigné" }}
+  </p>
+
+  <div class="ligne-paie"><span>Salaire brut</span><span>{{ bulletin.salaire_brut }} MRU</span></div>
+  <div class="ligne-paie"><span>Primes et indemnités</span><span>{{ bulletin.primes }} MRU</span></div>
+  <div class="ligne-paie negatif"><span>Déductions (CNSS, ITS)</span><span>− {{ bulletin.deductions }} MRU</span></div>
+  <div class="ligne-paie total"><span>Net à payer</span><span>{{ bulletin.net_a_payer }} MRU</span></div>
+</div>
+{% else %}
+<div class="carte"><p class="vide">Aucun bulletin disponible pour le moment.</p></div>
+{% endif %}
+{% endblock %}
